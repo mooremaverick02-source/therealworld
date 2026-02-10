@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE REAL WORLD | MAVREK</title>
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --crimson: #990000;
+            --charcoal: #0a0a0a;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: black;
+            font-family: 'Courier New', Courier, monospace; /* Gritty, typewriter feel */
+            color: var(--gold);
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* THE GATE (Landing Screen) */
+        #gate {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: black;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 2s ease;
+        }
+
+        #gate h1 { font-size: 1.2rem; letter-spacing: 3px; text-align: center; padding: 20px; }
+
+        .btn-enter {
+            background: var(--crimson);
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            padding: 15px 30px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 20px;
+        }
+
+        /* THE REAL WORLD (The Content) */
+        #sanctuary {
+            display: none; /* Hidden until button click */
+            opacity: 0;
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+            transition: opacity 3s ease;
+        }
+
+        .mask-img {
+            width: 100%;
+            max-width: 400px;
+            filter: drop-shadow(0 0 20px rgba(153, 0, 0, 0.5)); /* Crimson Glow */
+            margin-bottom: 20px;
+        }
+
+        .manifesto { font-size: 0.9rem; line-height: 1.6; margin: 20px 0; }
+        
+        .track-list { margin-top: 30px; }
+        
+        .track-btn {
+            display: block;
+            border: 1px solid var(--gold);
+            background: transparent;
+            color: var(--gold);
+            padding: 12px;
+            margin: 10px auto;
+            text-decoration: none;
+            width: 80%;
+            transition: 0.3s;
+        }
+
+        .track-btn:hover { background: var(--gold); color: black; }
+
+        .footer { font-size: 0.7rem; margin-top: 50px; color: #555; }
+    </style>
+</head>
+<body>
+
+    <div id="gate">
+        <h1>EVERYTHING YOU'VE HEARD IS A FILTER.</h1>
+        <button class="btn-enter" onclick="enterWorld()">ENTER THE REAL WORLD</button>
+    </div>
+
+    <div id="sanctuary">
+        <img blob:chrome-untrusted://media-app/605a4179-e58c-4c0f-9f31-df9d3d76d41e alt="MAVREK MASK" class="mask-img">
+        
+        <div class="manifesto">
+            <h2 style="color: var(--gold);">NO FILTERS. NO INDUSTRY GAMES.</h2>
+            <p><strong>NO AUTOTUNE.</strong> JUST THE RAW SOUND OF A SOUL UNDER CONSTRUCTION.</p>
+            <p style="color: white; font-size: 0.7rem;">EL DOLOR ES SANACIÓN | الألم هو شفاء | 痛苦就是治愈</p>
+        </div>
+
+        <div class="track-list">
+            <a href="#" class="track-btn">STAGE 1: FAILURE.MP3</a>
+            <a href="#" class="track-btn">STAGE 2: MARKED FOR WAR</a>
+            <a href="#" class="track-btn">STAGE 3: WALK-IN-THE-LIGHT</a>
+        </div>
+
+        <p style="margin-top: 40px; font-weight: bold;">#INDEPENDENT4LIFE | #HGA</p>
+        
+        <div class="footer">
+            [1,240] CITIZENS HAVE LEFT THE FILTER.
+        </div>
+    </div>
+
+    <script>
+        function enterWorld() {
+            const gate = document.getElementById('gate');
+            const world = document.getElementById('sanctuary');
+            
+            gate.style.opacity = '0';
+            setTimeout(() => {
+                gate.style.display = 'none';
+                world.style.display = 'block';
+                setTimeout(() => {
+                    world.style.opacity = '1';
+                }, 100);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
